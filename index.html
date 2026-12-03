@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>살롱 드 루미 · SALON DE LUMI — 청담 프라이빗 헤어 아틀리에</title>
+<meta name="description" content="1:1 지명 예약제로 운영하는 청담 프라이빗 헤어 아틀리에. 기장과 시술을 고르면 예상 금액과 소요 시간이 바로 계산됩니다.">
+<meta property="og:title" content="살롱 드 루미 · SALON DE LUMI">
+<meta property="og:description" content="머리카락이 아니라, 그 사람의 결을 봅니다. 청담 프라이빗 헤어 아틀리에.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F9F8F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231E1E1E'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23F9F8F6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "살롱 드 루미",
+  "alternateName": "SALON DE LUMI",
+  "image": "assets/img/hero.jpg",
+  "priceRange": "₩₩₩",
+  "telephone": "+82-2-000-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "도산대로51길 12, 2층",
+    "addressLocality": "강남구",
+    "addressRegion": "서울",
+    "addressCountry": "KR"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"20:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"18:00"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#estimate">견적 계산기로 바로가기</a>
+
+<!-- ================= PROMOTION BAR ================= -->
+<div class="promo" id="promoBar">
+  <div class="promo-inner">
+    <span class="promo-mark" aria-hidden="true"></span>
+    <p id="promoText">12월 신규 고객 첫 방문 20% · 지명 예약 시 스타일링 포함</p>
+    <a href="#reserve">예약 문의 <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<!-- ================= OWNER MODE BAR ================= -->
+<div class="owner-bar" id="ownerBar" hidden>
+  <div class="owner-inner">
+    <span class="owner-badge"><i></i>원장님 모드 체험</span>
+    <label class="owner-field">
+      <span>이달의 프로모션 배너</span>
+      <input type="text" id="bannerInput" maxlength="70" autocomplete="off" placeholder="배너 문구를 입력하세요">
+    </label>
+    <label class="owner-switch">
+      <input type="checkbox" id="discountToggle">
+      <span class="track" aria-hidden="true"></span>
+      <span class="switch-label">첫 방문 20% 할인 적용</span>
+    </label>
+    <p class="owner-hint">디자이너 카드의 시간을 눌러 <b>여유 / 마감</b>을 바꿔보세요.</p>
+    <div class="owner-btns">
+      <button class="btn btn-ghost btn-xs" id="ownerReset">초기화</button>
+      <button class="btn btn-light btn-xs" id="ownerExit">체험 끝내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="살롱 드 루미 홈">
+      <span class="brand-name">살롱 드 루미</span>
+      <span class="brand-en">SALON DE LUMI</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#estimate"><span>01</span>견적</a>
+      <a href="#lookbook"><span>02</span>룩북</a>
+      <a href="#artists"><span>03</span>아티스트</a>
+      <a href="#reserve"><span>04</span>예약</a>
+      <a href="#salon"><span>05</span>살롱</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="head-tel" href="tel:0200000000">02-000-0000</a>
+      <a class="btn btn-dark btn-sm head-cta" href="#reserve">예약 문의</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">CHEONGDAM <span>·</span> HAIR ATELIER <span>·</span> SINCE 2016</p>
+        <h1 class="reveal d1">머리카락이 아니라,<br>그 사람의 <em>결</em>을 봅니다</h1>
+        <p class="hero-lede reveal d2">
+          1:1 지명 예약제로 운영하는 프라이빗 헤어 아틀리에.<br>
+          상담 20분, 시술은 서두르지 않습니다. 오늘의 컨디션에 맞는 결만 남깁니다.
+        </p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-dark" href="#estimate">시술 견적 내기</a>
+          <a class="btn btn-line" href="#lookbook">룩북 보기</a>
+        </div>
+        <dl class="hero-meta reveal d4">
+          <div><dt>지명 디자이너</dt><dd>4 <span>인</span></dd></div>
+          <div><dt>1:1 전담</dt><dd>100<span>%</span></dd></div>
+          <div><dt>프라이빗 룸</dt><dd>3 <span>실</span></dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure reveal d2">
+        <div class="hero-img">
+          <picture>
+            <source srcset="assets/img/hero.webp" type="image/webp">
+            <img src="assets/img/hero.jpg" alt="햇살이 드는 미니멀한 프리미엄 헤어살롱 인테리어" width="1080" height="1350">
+          </picture>
+        </div>
+        <figcaption>
+          <span class="cap-label">Signature 01</span>
+          <span class="cap-desc">Layer C-curl · Medium / Warm Brown</span>
+        </figcaption>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path></defs>
+            <text><textPath href="#stampPath" startOffset="0%">SALON DE LUMI · HAIR ATELIER · SEOUL · EST. 2016 · </textPath></text>
+          </svg>
+          <span class="stamp-center">L</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="wrap hero-strip">
+      <p><span>01</span> 1:1 지명 예약제</p>
+      <p><span>02</span> 상담 20분 · 시술 전 컨설팅</p>
+      <p><span>03</span> 프라이빗 룸 3실 · 발렛 주차</p>
+    </div>
+  </section>
+
+  <!-- ================= STATEMENT ================= -->
+  <section class="statement">
+    <div class="wrap statement-inner">
+      <p class="sec-label">PHILOSOPHY</p>
+      <blockquote class="reveal">
+        빛은, 결이 고른 머리에서<br>가장 오래 머뭅니다.
+      </blockquote>
+      <div class="statement-body reveal d1">
+        <p>루미는 한 사람의 얼굴선과 모질, 하루의 동선을 먼저 읽습니다. 유행보다 오래 가는 균형을, 시술보다 그 뒤의 일상을 생각합니다.</p>
+        <p>그래서 상담은 20분, 시술은 한 사람만. 서두르지 않는 시간이 머릿결에 남는다고 믿습니다.</p>
+      </div>
+      <p class="statement-sign">SALON DE LUMI <span>—</span> HAIR ATELIER</p>
+    </div>
+  </section>
+
+  <!-- ================= ESTIMATE ================= -->
+  <section class="estimate" id="estimate">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index"><b>01</b><span>Estimate</span></p>
+        <h2 class="reveal">견적과 소요 시간,<br>기다리지 않아도 됩니다</h2>
+        <p class="sec-note reveal d1">기장과 시술을 고르면 예상 금액과 소요 시간이 바로 계산됩니다. 실제 금액과 시간은 모발 상태 상담 후 확정됩니다.</p>
+      </header>
+
+      <div class="calc-grid">
+        <form class="calc" id="calcForm" autocomplete="off">
+          <fieldset class="step reveal">
+            <legend><span class="step-no">01</span> 머리 기장</legend>
+            <div class="lengths">
+              <label class="length">
+                <input type="radio" name="length" value="short">
+                <span class="len-inner">
+                  <b>숏</b><small>턱선 위</small><em>기장 추가 없음</em>
+                </span>
+              </label>
+              <label class="length">
+                <input type="radio" name="length" value="bob">
+                <span class="len-inner">
+                  <b>단발</b><small>어깨선</small><em>+ 10,000</em>
+                </span>
+              </label>
+              <label class="length">
+                <input type="radio" name="length" value="medium">
+                <span class="len-inner">
+                  <b>미디엄</b><small>쇄골 ~ 가슴</small><em>+ 20,000</em>
+                </span>
+              </label>
+              <label class="length">
+                <input type="radio" name="length" value="long">
+                <span class="len-inner">
+                  <b>롱</b><small>가슴 아래</small><em>+ 35,000</em>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step reveal d1">
+            <legend><span class="step-no">02</span> 시술 항목 <small>복수 선택</small></legend>
+            <div class="services">
+              <label class="service">
+                <input type="checkbox" name="service" value="cut">
+                <span class="s-check" aria-hidden="true"></span>
+                <span class="s-name"><b>컷</b><small>디자이너 컷 &amp; 드라이</small></span>
+                <span class="s-price">60,000</span>
+                <span class="s-time">40분</span>
+              </label>
+              <label class="service">
+                <input type="checkbox" name="service" value="perm">
+                <span class="s-check" aria-hidden="true"></span>
+                <span class="s-name"><b>디자인 펌</b><small>레이어드 · C컬 · 빌드</small></span>
+                <span class="s-price">220,000</span>
+                <span class="s-time">150분</span>
+              </label>
+              <label class="service">
+                <input type="checkbox" name="service" value="color">
+                <span class="s-check" aria-hidden="true"></span>
+                <span class="s-name"><b>컬러 / 염색</b><small>전체 · 발레야 · 애쉬 톤</small></span>
+                <span class="s-price">190,000</span>
+                <span class="s-time">100분</span>
+              </label>
+              <label class="service">
+                <input type="checkbox" name="service" value="clinic">
+                <span class="s-check" aria-hidden="true"></span>
+                <span class="s-name"><b>두피 · 모발 클리닉</b><small>스케일링 · 수분 · 볼륨</small></span>
+                <span class="s-price">90,000</span>
+                <span class="s-time">30분</span>
+              </label>
+              <label class="service">
+                <input type="checkbox" name="service" value="styling">
+                <span class="s-check" aria-hidden="true"></span>
+                <span class="s-name"><b>스타일링</b><small>드라이 · 아이론</small></span>
+                <span class="s-price">45,000</span>
+                <span class="s-time">30분</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step reveal d2">
+            <legend><span class="step-no">03</span> 디자이너</legend>
+            <div class="designer-picks">
+              <label class="dpick">
+                <input type="radio" name="designer" value="seoyun">
+                <span class="dp-name"><b>한서윤</b><small>원장 · 레이어드 컷 / C컬 펌</small></span>
+                <span class="dp-mult">× 1.5</span>
+              </label>
+              <label class="dpick">
+                <input type="radio" name="designer" value="doa">
+                <span class="dp-name"><b>김도아</b><small>실장 · 컬러 / 발레야</small></span>
+                <span class="dp-mult">× 1.25</span>
+              </label>
+              <label class="dpick">
+                <input type="radio" name="designer" value="seo">
+                <span class="dp-name"><b>이서</b><small>디자이너 · 숏컷 / 단발</small></span>
+                <span class="dp-mult">× 1.0</span>
+              </label>
+              <label class="dpick">
+                <input type="radio" name="designer" value="yujin">
+                <span class="dp-name"><b>박유진</b><small>디자이너 · 두피 스파</small></span>
+                <span class="dp-mult">× 1.0</span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="summary reveal d1" aria-live="polite">
+          <p class="sum-label">Estimate Summary</p>
+          <ul class="sum-rows" id="sumRows"></ul>
+          <div class="sum-adjust" id="sumAdjust"></div>
+          <div class="sum-total">
+            <p>예상 금액 <small>VAT 포함</small></p>
+            <strong id="sumTotal">0<span>원</span></strong>
+          </div>
+          <div class="sum-time">
+            <p>예상 소요</p>
+            <strong id="sumTime">0<span>분</span></strong>
+            <small id="sumTimeNote"></small>
+          </div>
+          <a class="btn btn-light sum-cta" href="#reserve" id="sumCta">이 구성으로 예약 문의 <span aria-hidden="true">→</span></a>
+          <p class="sum-foot">부가세 포함 · 카드 · 현금영수증 발급<br>첫 상담 후 최종 금액이 확정됩니다.</p>
+        </aside>
+      </div>
+
+      <p class="calc-note">* 두 가지 이상 시술 시 준비·동시 진행으로 <b>15분</b>이 절약됩니다. 기장 추가는 펌·컬러에 전액, 클리닉에 50% 적용됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= IMAGE BAND ================= -->
+  <section class="band">
+    <picture>
+      <source srcset="assets/img/styling.webp" type="image/webp">
+      <img src="assets/img/styling.jpg" alt="미니멀한 살롱에서 고객의 머리를 드라이하는 디자이너" width="1440" height="810" loading="lazy">
+    </picture>
+    <div class="band-overlay">
+      <p class="band-quote reveal">“손끝의 속도보다,<br>머리가 마르는 방향을 먼저 봅니다.”</p>
+      <p class="band-cap reveal d1">한서윤 <span>—</span> Director</p>
+    </div>
+  </section>
+
+  <!-- ================= LOOKBOOK ================= -->
+  <section class="lookbook" id="lookbook">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index"><b>02</b><span>Lookbook</span></p>
+        <h2 class="reveal">오늘의 룩을 고르는<br>가장 정확한 방법</h2>
+        <p class="sec-note reveal d1">시술별로 좁혀 보고, 내 모질과 유지 기간을 함께 확인하세요. 룩을 고르면 견적 계산기로 바로 이어집니다.</p>
+      </header>
+
+      <div class="look-toolbar reveal">
+        <div class="tabs" id="lookTabs" role="tablist" aria-label="시술 필터">
+          <button class="tab is-on" data-filter="all" role="tab" aria-selected="true">전체 <small>6</small></button>
+          <button class="tab" data-filter="cut" role="tab" aria-selected="false">컷 <small>2</small></button>
+          <button class="tab" data-filter="perm" role="tab" aria-selected="false">펌 <small>2</small></button>
+          <button class="tab" data-filter="color" role="tab" aria-selected="false">컬러 <small>2</small></button>
+          <button class="tab" data-filter="care" role="tab" aria-selected="false">두피·클리닉 <small>1</small></button>
+        </div>
+        <p class="look-count" id="lookCount">6개의 룩</p>
+      </div>
+
+      <div class="look-grid" id="lookGrid">
+        <article class="look reveal" data-cat="perm">
+          <button class="look-btn" data-look="curl" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/look-curl.webp" type="image/webp">
+                <img src="assets/img/look-curl.jpg" alt="레이어드 C컬 스타일 뒷모습" width="900" height="1125" loading="lazy">
+              </picture>
+              <span class="look-cat">Permanent</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">시그니처 레이어드 C컬</span>
+              <span class="look-tags"><i>중간~굵은 모발</i><i>유지 8~10주</i></span>
+              <span class="look-price">펌 220,000원~</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="look reveal d1" data-cat="perm color">
+          <button class="look-btn" data-look="wave" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/look-perm.webp" type="image/webp">
+                <img src="assets/img/look-perm.jpg" alt="글로시 웨이브 펌과 허니 발레야 컬러" width="900" height="1125" loading="lazy">
+              </picture>
+              <span class="look-cat">Perm · Color</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">글로시 웨이브 발레야</span>
+              <span class="look-tags"><i>숱 많은 모발</i><i>유지 10~12주</i></span>
+              <span class="look-price">펌 + 컬러 410,000원~</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="look reveal d2" data-cat="cut">
+          <button class="look-btn" data-look="bob" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/look-bob.webp" type="image/webp">
+                <img src="assets/img/look-bob.jpg" alt="윤기 있는 블런트 단발 커트" width="900" height="1125" loading="lazy">
+              </picture>
+              <span class="look-cat">Cut</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">클래식 블런트 밥</span>
+              <span class="look-tags"><i>곧은 모발</i><i>유지 6~8주</i></span>
+              <span class="look-price">컷 60,000원</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="look reveal" data-cat="color">
+          <button class="look-btn" data-look="ash" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/look-color.webp" type="image/webp">
+                <img src="assets/img/look-color.jpg" alt="애쉬 브라운 발레야 컬러" width="900" height="1125" loading="lazy">
+              </picture>
+              <span class="look-cat">Color</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">애쉬 브라운 톤 다운</span>
+              <span class="look-tags"><i>밝은 피부톤</i><i>뿌리 4주</i></span>
+              <span class="look-price">컬러 190,000원~</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="look reveal d1" data-cat="care">
+          <button class="look-btn" data-look="spa" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/spa.webp" type="image/webp">
+                <img src="assets/img/spa.jpg" alt="두피 스파 케어를 받는 고객" width="1200" height="900" loading="lazy">
+              </picture>
+              <span class="look-cat">Care</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">두피 리추얼 스파</span>
+              <span class="look-tags"><i>민감 두피</i><i>소요 30분</i></span>
+              <span class="look-price">클리닉 90,000원</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="look reveal d2" data-cat="cut">
+          <button class="look-btn" data-look="dry" aria-haspopup="dialog">
+            <span class="look-img">
+              <picture>
+                <source srcset="assets/img/styling.webp" type="image/webp">
+                <img src="assets/img/styling.jpg" alt="드라이와 아이론으로 마무리한 레이어드 스타일" width="1440" height="810" loading="lazy">
+              </picture>
+              <span class="look-cat">Cut · Styling</span>
+            </span>
+            <span class="look-info">
+              <span class="look-title">에어리 레이어드 드라이</span>
+              <span class="look-tags"><i>모든 모발</i><i>1일 유지</i></span>
+              <span class="look-price">스타일링 45,000원</span>
+            </span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARTISTS ================= -->
+  <section class="artists" id="artists">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index"><b>03</b><span>Artists</span></p>
+        <h2 class="reveal">이름을 걸고<br>앉는 자리</h2>
+        <p class="sec-note reveal d1">디자이너를 지명해 예약합니다. 오늘 남은 슬롯을 확인하고 원하는 시간으로 문의하세요.</p>
+      </header>
+
+      <div class="artist-grid" id="artistGrid">
+        <article class="artist reveal" data-designer="seoyun">
+          <div class="artist-top">
+            <span class="artist-rank">원장 <em>Director</em></span>
+            <span class="artist-mono" aria-hidden="true">S</span>
+          </div>
+          <h3>한서윤 <small>HAN SEOYUN</small></h3>
+          <p class="artist-field">레이어드 컷 · C컬 펌</p>
+          <p class="artist-quote">얼굴선에서 시작해<br>손끝에서 끝냅니다.</p>
+          <p class="artist-career">경력 14년 · 프라이빗 룸 1</p>
+          <div class="slots" data-slots="seoyun" aria-label="한서윤 오늘 예약 가능 시간"></div>
+        </article>
+
+        <article class="artist reveal d1" data-designer="doa">
+          <div class="artist-top">
+            <span class="artist-rank">실장 <em>Creative Director</em></span>
+            <span class="artist-mono" aria-hidden="true">D</span>
+          </div>
+          <h3>김도아 <small>KIM DOA</small></h3>
+          <p class="artist-field">컬러 · 발레야 · 톤 다운</p>
+          <p class="artist-quote">피부 밑톤을 먼저 봅니다.<br>색은 그다음입니다.</p>
+          <p class="artist-career">경력 9년 · 프라이빗 룸 2</p>
+          <div class="slots" data-slots="doa" aria-label="김도아 오늘 예약 가능 시간"></div>
+        </article>
+
+        <article class="artist reveal d2" data-designer="seo">
+          <div class="artist-top">
+            <span class="artist-rank">디자이너 <em>Stylist</em></span>
+            <span class="artist-mono" aria-hidden="true">S</span>
+          </div>
+          <h3>이서 <small>LEE SEO</small></h3>
+          <p class="artist-field">숏컷 · 단발 · 레이어드</p>
+          <p class="artist-quote">짧은 머리일수록<br>선을 정확하게.</p>
+          <p class="artist-career">경력 6년 · 프라이빗 룸 3</p>
+          <div class="slots" data-slots="seo" aria-label="이서 오늘 예약 가능 시간"></div>
+        </article>
+
+        <article class="artist reveal d3" data-designer="yujin">
+          <div class="artist-top">
+            <span class="artist-rank">디자이너 <em>Therapist</em></span>
+            <span class="artist-mono" aria-hidden="true">Y</span>
+          </div>
+          <h3>박유진 <small>PARK YUJIN</small></h3>
+          <p class="artist-field">두피 스파 · 모발 클리닉</p>
+          <p class="artist-quote">머리가 아니라,<br>쉬는 시간을 만듭니다.</p>
+          <p class="artist-career">경력 5년 · 스파 룸</p>
+          <div class="slots" data-slots="yujin" aria-label="박유진 오늘 예약 가능 시간"></div>
+        </article>
+      </div>
+
+      <p class="artist-note" id="artistNote">* 슬롯은 오늘 기준입니다. 원장님 모드 체험을 켜면 시간을 직접 열고 닫을 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= RESERVATION ================= -->
+  <section class="reserve" id="reserve">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index"><b>04</b><span>Reservation</span></p>
+        <h2 class="reveal">예약 문의서,<br>30초면 충분합니다</h2>
+        <p class="sec-note reveal d1">선택한 견적과 디자이너, 희망 시간이 담긴 문의서를 만들어 카카오톡·네이버 톡톡에 그대로 붙여넣으세요.</p>
+      </header>
+
+      <div class="reserve-grid">
+        <form class="reserve-form reveal" id="reserveForm" autocomplete="off">
+          <div class="field">
+            <label for="rsvDesigner">디자이너</label>
+            <select id="rsvDesigner"></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvDate">희망 날짜</label>
+              <select id="rsvDate"></select>
+            </div>
+            <div class="field">
+              <label for="rsvTime">희망 시간</label>
+              <select id="rsvTime"></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvName">성함</label>
+              <input type="text" id="rsvName" placeholder="예: 김루미" maxlength="20">
+            </div>
+            <div class="field">
+              <label for="rsvPhone">연락처</label>
+              <input type="tel" id="rsvPhone" placeholder="010-0000-0000" maxlength="20">
+            </div>
+          </div>
+          <div class="field">
+            <label for="rsvNote">요청 사항 <small>선택</small></label>
+            <textarea id="rsvNote" rows="3" maxlength="200" placeholder="예: 상담 때 사진을 보여드릴게요. 주차 발렛을 부탁드립니다."></textarea>
+          </div>
+          <ul class="form-notes">
+            <li>1:1 우선예약제로 운영되어, 문의 후 디자이너 확인을 거쳐 확정됩니다.</li>
+            <li>당일 예약은 <a href="tel:0200000000">02-000-0000</a>으로 전화 문의를 권장합니다.</li>
+            <li>첫 방문 20% 할인은 <b id="formDiscountState">적용 중</b>입니다.</li>
+          </ul>
+        </form>
+
+        <div class="ticket reveal d1">
+          <div class="ticket-head">
+            <div>
+              <p class="ticket-brand">SALON DE LUMI</p>
+              <p class="ticket-sub">Reservation Inquiry</p>
+            </div>
+            <span class="ticket-no">No. <b id="ticketNo">0000</b></span>
+          </div>
+          <pre class="ticket-body" id="ticketBody">왼쪽 항목을 채우면 예약 문의서가 완성됩니다.</pre>
+          <div class="ticket-actions">
+            <button class="btn btn-dark" id="copyBtn" type="button">문의서 복사</button>
+            <button class="btn btn-line btn-sm" id="resetBtn" type="button">다시 작성</button>
+          </div>
+          <p class="ticket-foot">복사한 내용을 카카오톡 채널 <b>@살롱드루미</b> 또는 네이버 톡톡으로 보내주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SALON ================= -->
+  <section class="salon" id="salon">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index"><b>05</b><span>Salon</span></p>
+        <h2 class="reveal">조용한 골목,<br>2층의 빛</h2>
+        <p class="sec-note reveal d1">도산대로에서 한 블록, 예약한 사람만을 위해 문을 여는 프라이빗 살롱입니다.</p>
+      </header>
+
+      <div class="salon-grid">
+        <div class="salon-info reveal">
+          <div class="info-block">
+            <p class="info-label">Address</p>
+            <p class="info-main">서울 강남구 도산대로51길 12, 2층 <small>(청담동)</small></p>
+            <div class="info-actions">
+              <button class="btn btn-line btn-sm" id="copyAddr" type="button">주소 복사</button>
+              <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8F%84%EC%82%B0%EB%8C%80%EB%A1%9C51%EA%B8%B8%2012" target="_blank" rel="noopener">네이버 지도</a>
+              <a class="btn btn-line btn-sm" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8F%84%EC%82%B0%EB%8C%80%EB%A1%9C51%EA%B8%B8%2012" target="_blank" rel="noopener">카카오맵</a>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <p class="info-label">Hours <span id="openState" class="open-state" data-state="closed"></span></p>
+            <table class="hours">
+              <tbody>
+                <tr><th>화 – 금</th><td>10:00 – 20:00</td></tr>
+                <tr><th>토요일</th><td>10:00 – 19:00</td></tr>
+                <tr><th>일요일</th><td>10:00 – 18:00</td></tr>
+                <tr><th>월요일</th><td>휴무</td></tr>
+              </tbody>
+            </table>
+            <p class="info-cap">마지막 예약은 마감 2시간 전까지 받습니다.</p>
+          </div>
+
+          <div class="info-block two-col">
+            <div>
+              <p class="info-label">Parking</p>
+              <p class="info-main">건물 지하 2시간 무료</p>
+              <p class="info-cap">추가 10분당 1,000원 · 발렛 5,000원</p>
+            </div>
+            <div>
+              <p class="info-label">Reservation</p>
+              <p class="info-main">1:1 지명 예약제</p>
+              <p class="info-cap">동시 시술 최소화 · 프라이빗 룸 3실</p>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <p class="info-label">Contact</p>
+            <p class="info-main"><a href="tel:0200000000">02-000-0000</a></p>
+            <p class="info-cap">카카오톡 채널 @살롱드루미 · 인스타그램 @salondelumi.demo</p>
+          </div>
+        </div>
+
+        <figure class="salon-figure reveal d1">
+          <picture>
+            <source srcset="assets/img/detail.webp" type="image/webp">
+            <img src="assets/img/detail.jpg" alt="트래버틴 위에 놓인 헤어 가위와 빗, 세라믹 볼" width="900" height="900" loading="lazy">
+          </picture>
+          <figcaption>
+            <span>Atelier detail — 도구는 매일 손질합니다.</span>
+            <span class="cap-no">05 / 05</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <p class="foot-brand">SALON<br><em>DE LUMI</em></p>
+    <div class="foot-cols">
+      <div>
+        <p class="foot-label">Visit</p>
+        <p>서울 강남구 도산대로51길 12, 2층</p>
+        <p>화–금 10:00–20:00 · 토 10:00–19:00 · 일 10:00–18:00</p>
+        <p>월요일 휴무</p>
+      </div>
+      <div>
+        <p class="foot-label">Contact</p>
+        <p><a href="tel:0200000000">02-000-0000</a></p>
+        <p>@살롱드루미 (카카오톡 채널)</p>
+        <p>@salondelumi.demo</p>
+      </div>
+      <div>
+        <p class="foot-label">Demo</p>
+        <p>본 사이트는 포트폴리오용 데모입니다.<br>실제 살롱이 아니며, 모든 사진은 AI로 생성한 가상 이미지입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2026 SALON DE LUMI — PORTFOLIO DEMO</p>
+    <p>HAIR ATELIER · CHEONGDAM, SEOUL</p>
+  </div>
+</footer>
+
+<!-- ================= OWNER MODE FAB ================= -->
+<button class="owner-fab" id="ownerFab" aria-pressed="false">
+  <span class="fab-dot" aria-hidden="true"></span>
+  원장님 모드 체험
+</button>
+
+<!-- ================= LOOK MODAL ================= -->
+<dialog class="look-modal" id="lookModal" aria-labelledby="lookTitle">
+  <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+  <div class="modal-grid">
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <p class="modal-cat" id="modalCat"></p>
+      <h2 id="lookTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <dl class="modal-specs" id="modalSpecs"></dl>
+      <div class="modal-actions">
+        <button class="btn btn-dark" id="modalQuote" type="button">이 룩으로 견적 잡기</button>
+        <button class="btn btn-line" id="modalReserve" type="button">예약 문의</button>
+      </div>
+      <p class="modal-note">* 실제 시술 결과는 모발 상태에 따라 달라질 수 있습니다.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
