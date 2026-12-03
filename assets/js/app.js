@@ -312,12 +312,15 @@
     let html = '';
     for (let i = 0; i < 45; i += 1) {
       const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-      const label = (i === 0 ? '오늘 · ' + d.getMonth() + 1 + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')' : d.getMonth() + 1 + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')');
-      html += '<option value="' + isoDate(d) + '">' + label + '</option>';
+      const monthDay = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
+      const closed = d.getDay() === 1;
+      const label = (i === 0 ? '오늘 · ' : '') + monthDay + (closed ? ' · 휴무' : '');
+      html += '<option value="' + isoDate(d) + '"' + (closed ? ' disabled' : '') + '>' + label + '</option>';
     }
     sel.innerHTML = html;
-    const tomorrow = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
-    sel.value = isoDate(tomorrow);
+    let pick = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+    if (pick.getDay() === 1) pick = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 2);
+    sel.value = isoDate(pick);
   }
 
   function ticketText() {
