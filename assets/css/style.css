@@ -744,7 +744,10 @@ section[id]{ scroll-margin-top:calc(var(--head-h) + var(--obh)); }
   .foot-cols{ grid-template-columns:1fr;gap:20px; }
   .foot-bottom{ flex-direction:column;gap:4px; }
   .modal-grid{ grid-template-columns:1fr; }
-  .modal-img{ min-height:300px;max-height:46vh; }
+  .look-modal{ max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; }
+  .modal-img{ min-height:190px;height:32vh;max-height:290px; }
+  .modal-body{ padding:24px 22px 26px; }
+  .modal-actions{ padding-top:20px; }
   .modal-close{ border-color:rgba(255,255,255,.55); }
   .stamp{ width:84px;height:84px; }
   .band{ height:400px; }
